@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241f1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Reading Hub">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+
+  <!-- Preconnect to Google Fonts (used by some entries) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <!-- Offline Banner -->
+  <div id="offlineBanner">You're offline — showing cached data</div>
+
+  <!-- Pull-to-refresh Indicator -->
+  <div id="pullIndicator">Pull down to refresh</div>
+
+  <div class="app">
+    <!-- ── Header ── -->
+    <header>
+      <div class="brand">
+        <h1>Reading Hub</h1>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="totalCount">0</b><span>Total</span></div>
+        <div class="stat"><b id="readingCount">0</b><span>Reading</span></div>
+        <div class="stat"><b id="favoriteCount">0</b><span>Favorites</span></div>
+      </div>
+    </header>
+
+    <!-- ── Navigation Tabs ── -->
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="home">🏠 Home</button>
+      <button class="tab" data-tab="library">📚 Library</button>
+      <button class="tab" data-tab="tags">🏷️ Tags</button>
+      <button class="tab" data-tab="browser">🌐 Browser</button>
+      <button class="tab" data-tab="add">➕ Add</button>
+    </nav>
+
+    <main>
+      <!-- ══════════════════════════════════════════════
+           HOME TAB
+           ══════════════════════════════════════════════ -->
+      <section id="home" class="view active">
+        <div class="panel">
+          <div class="home-greeting">
+            <h2>Hey, freak!</h2>
+            <p>You here to read some gay shit again?</p>
+            <p>Let's get you comfy.</p>
+          </div>
+          <label class="section-title" for="homeSearch">Quick find</label>
+          <div class="toolbar">
+            <input id="homeSearch" placeholder="Title, author, or URL...">
+            <div class="home-action-wrap">
+              <button id="homeAction" class="primary hidden">Open</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Continue Reading -->
+        <div id="continueReading" class="panel"></div>
+
+        <!-- Recent History -->
+        <div id="recentHistory"></div>
+
+        <!-- Book of the week/month/year -->
+        <div class="home-grid">
+          <div class="panel highlight">
+            <div class="section-title">Book of the week</div>
+            <div id="pickWeek"></div>
+          </div>
+          <div class="panel highlight">
+            <div class="section-title">Book of the month</div>
+            <div id="pickMonth"></div>
+          </div>
+          <div class="panel highlight">
+            <div class="section-title">Book of the year</div>
+            <div id="pickYear"></div>
+          </div>
+          <div class="panel highlight">
+            <div class="section-title">Most reread</div>
+            <div id="pickReread"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           LIBRARY TAB
+           ══════════════════════════════════════════════ -->
+      <section id="library" class="view">
+        <div class="toolbar">
+          <input id="search" placeholder="Search your library">
+          <select id="sortBy" aria-label="Sort library">
+            <option value="title">Title</option>
+            <option value="recent">Recently added</option>
+            <option value="rating">Rating</option>
+            <option value="reread">Rereadability</option>
+          </select>
+        </div>
+        <div id="filters" class="filters"></div>
+        <div id="libraryList" class="grid"></div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           TAGS TAB
+           ══════════════════════════════════════════════ -->
+      <section id="tags" class="view">
+        <div class="toolbar">
+          <input id="tagSearch" placeholder="Search tags">
+          <select id="tagSort" aria-label="Sort tags">
+            <option value="count">Most books</option>
+            <option value="alpha">Alphabetical</option>
+          </select>
+        </div>
+        <div id="tagList" class="chips"></div>
+        <div id="tagBooks" class="grid" style="margin-top:12px"></div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           BROWSER TAB
+           ══════════════════════════════════════════════ -->
+      <section id="browser" class="view">
+        <div class="browser-container" id="browserContainer">
+          <!-- Browser Toolbar -->
+          <div class="browser-toolbar">
+            <button class="browser-nav-btn" id="browserBack" title="Back">◀</button>
+            <button class="browser-nav-btn" id="browserForward" title="Forward">▶</button>
+            <button class="browser-nav-btn" id="browserRefresh" title="Refresh">⟳</button>
+            <input type="text" class="browser-address-bar" id="browserUrl"
+                   placeholder="Enter a URL..." autocomplete="off">
+            <div class="browser-actions">
+              <button class="browser-nav-btn" id="browserHome" title="Home">⌂</button>
+              <button class="browser-nav-btn" id="browserBookmark" title="Bookmark">☆</button>
+              <button class="browser-nav-btn" id="browserExternal" title="Open in browser">↗</button>
+            </div>
+          </div>
+
+          <!-- Loading indicator -->
+          <div class="browser-loading" id="browserLoading" style="display:none">
+            <div class="browser-loading-bar" id="browserLoadingBar"></div>
+          </div>
+
+          <!-- Iframe for browsing -->
+          <iframe class="browser-frame" id="browserFrame"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+                  src="about:blank"
+                  style="display:none">
+          </iframe>
+
+          <!-- Placeholder shown when no page is loaded -->
+          <div class="browser-placeholder" id="browserPlaceholder">
+            <div class="browser-placeholder-icon">📖</div>
+            <h3>Reading Browser</h3>
+            <p>Enter a URL above or tap a quick link to start reading.</p>
+            <div class="browser-quick-links" id="browserQuickLinks"></div>
+            <div class="section-title" style="margin-top:20px;width:100%;max-width:400px;text-align:left">
+              Recently Visited
+            </div>
+            <div id="browserHistoryList" style="width:100%;max-width:400px;margin-top:8px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════════════════════════════════════════
+           ADD ENTRY TAB
+           ══════════════════════════════════════════════ -->
+      <section id="add" class="view">
+        <form id="entryForm" class="form">
+          <div class="split">
+            <input id="title" placeholder="Title" required>
+            <input id="author" placeholder="Author">
+          </div>
+          <div class="split">
+            <input id="type" placeholder="Type">
+            <input id="genre" placeholder="Genre">
+          </div>
+          <input id="couple" placeholder="Couple">
+          <div class="section-title">Status</div>
+          <div id="statusButtons" class="chips"></div>
+          <div class="section-title">Rating</div>
+          <div id="ratingButtons" class="chips"></div>
+          <div class="split">
+            <input id="current" placeholder="Current chapter">
+            <input id="total" placeholder="Total chapters">
+          </div>
+          <button type="button" id="favoriteBtn" class="ghost">Favorite: No</button>
+          <input id="tagInput" placeholder="Tags, separated by commas" autocomplete="off">
+          <div id="selectedTags" class="tag-row"></div>
+          <div class="section-title">Suggested tags</div>
+          <div id="suggestedTags" class="tag-row"></div>
+          <input id="cover" placeholder="Cover URL">
+          <input id="link" placeholder="Link">
+          <textarea id="notes" placeholder="Notes"></textarea>
+          <button class="primary" type="submit">Save entry</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       BOOK MODAL
+       ══════════════════════════════════════════════════ -->
+  <div id="bookModal" class="modal" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="modal-head">
+        <strong id="modalLabel">Entry</strong>
+        <button id="closeModal" class="ghost">Close</button>
+      </div>
+      <div id="viewMode" class="detail"></div>
+      <form id="editMode" class="form hidden"></form>
+      <div class="actions">
+        <button id="editToggle" class="ghost">Edit</button>
+        <button id="saveEdit" class="primary hidden">Save changes</button>
+        <button id="deleteEntry" class="danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       DELETE CONFIRMATION MODAL
+       ══════════════════════════════════════════════════ -->
+  <div id="confirmModal" class="modal" role="dialog" aria-modal="true">
+    <div class="sheet" style="max-width:420px">
+      <h3>Delete entry?</h3>
+      <p class="meta">This permanently removes the row from your Library sheet.</p>
+      <div class="actions">
+        <button id="cancelDelete" class="ghost">Cancel</button>
+        <button id="confirmDelete" class="danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       LOADER
+       ══════════════════════════════════════════════════ -->
+  <div id="loader" class="loader">
+    <div>
+      <div class="spinner"></div>
+      <p id="loaderText" class="meta">Loading...</p>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════════════════
+       SCRIPTS — loaded in dependency order
+       ══════════════════════════════════════════════════ -->
+
+  <!-- Module 1: API layer (no deps) -->
+  <script src="js/api.js"></script>
+
+  <!-- Module 2: Storage layer (no deps) -->
+  <script src="js/storage.js"></script>
+
+  <!-- Module 3: PWA lifecycle (no deps) -->
+  <script src="js/pwa.js"></script>
+
+  <!-- Module 4: Metadata extraction (depends on storage for dismissed popups) -->
+  <script src="js/metadata.js"></script>
+
+  <!-- Module 5: Reading history (depends on storage) -->
+  <script src="js/history.js"></script>
+
+  <!-- Module 6: In-app browser (depends on storage + metadata) -->
+  <script src="js/browser.js"></script>
+
+  <!-- Module 7: Main app controller (depends on all above) -->
+  <script src="js/app.js"></script>
+
+  <!-- Service worker registration (deferred, non-blocking) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        // Registration happens inside pwa.js, but ensure it runs
+        if (typeof registerServiceWorker === 'function') {
+          // Already called by app.js initialization
+        }
+      });
+    }
+  </script>
+</body>
+</html>

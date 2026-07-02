@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#295c55"/>
+      <stop offset="100%" style="stop-color:#5b3f2f"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#bg)"/>
+  <!-- Book icon -->
+  <g transform="translate(256,256)" fill="#fbf7ef">
+    <!-- Book spine -->
+    <rect x="-60" y="-80" width="120" height="160" rx="8" fill="none" stroke="#fbf7ef" stroke-width="8"/>
+    <!-- Book pages -->
+    <rect x="-48" y="-68" width="96" height="136" rx="4" fill="rgba(251,247,239,0.3)"/>
+    <!-- Reading lines -->
+    <line x1="-36" y1="-36" x2="36" y2="-36" stroke="#fbf7ef" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-36" y1="-12" x2="36" y2="-12" stroke="#fbf7ef" stroke-width="4" stroke-linecap="round"/>
+    <line x1="-36" y1="12" x2="20" y2="12" stroke="#fbf7ef" stroke-width="4" stroke-linecap="round"/>
+    <!-- Bookmark -->
+    <path d="M 40 -80 L 40 -40 L 50 -52 L 60 -40 L 60 -80" fill="#e2d8ca"/>
+  </g>
+</svg>

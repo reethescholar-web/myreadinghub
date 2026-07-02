@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Book icon for Reading Hub -->
+    <group
+        android:translateX="22"
+        android:translateY="18">
+
+        <!-- Book spine -->
+        <path
+            android:fillColor="#5B3F2F"
+            android:pathData="M8,8 L8,64 C8,66.2 9.8,68 12,68 L52,68 L52,8 Z" />
+
+        <!-- Book pages -->
+        <path
+            android:fillColor="#FBF7EF"
+            android:pathData="M12,8 L52,8 L52,68 L12,68 C9.8,68 8,66.2 8,64 L8,12 C8,9.8 9.8,8 12,8 Z" />
+
+        <!-- Text lines on page -->
+        <path
+            android:strokeColor="#766D63"
+            android:strokeWidth="1.5"
+            android:pathData="M16,20 L44,20 M16,28 L44,28 M16,36 L36,36" />
+
+        <!-- Bookmark -->
+        <path
+            android:fillColor="#295C55"
+            android:pathData="M44,48 L52,48 L52,68 L48,62 L44,68 Z" />
+
+    </group>
+</vector>
