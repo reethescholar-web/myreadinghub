@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241f1a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Reading Hub">
+  <title>Reading Hub</title>
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <h1>Reading Hub</h1>
+      </div>
+      <div class="header-actions">
+        <div class="stats">
+          <div class="stat"><b id="totalCount">0</b><span>Total</span></div>
+          <div class="stat"><b id="readingCount">0</b><span>Reading</span></div>
+          <div class="stat"><b id="favoriteCount">0</b><span>Favorites</span></div>
+        </div>
+        <button type="button" id="settingsBtn" class="ghost icon-btn" aria-label="Settings">⚙️</button>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Main navigation">
+      <button class="tab active" data-tab="home">Home</button>
+      <button class="tab" data-tab="library">Library</button>
+      <button class="tab" data-tab="tags">Tags</button>
+      <button class="tab" data-tab="add">Add</button>
+    </nav>
+
+    <main>
+      <!-- ══════════ HOME TAB ══════════ -->
+      <section id="home" class="view active">
+        <div class="panel">
+          <div class="home-greeting">
+            <h2>Hey, freak!</h2>
+            <p>You here to read some gay shit again?</p>
+            <p>Let's get you comfy.</p>
+          </div>
+          <label class="section-title" for="homeSearch">Quick find</label>
+          <div class="toolbar">
+            <input id="homeSearch" placeholder="Title, author, or URL...">
+            <div class="home-action-wrap">
+              <button id="homeAction" class="primary hidden">Open</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="recentHistory"></div>
+
+        <div class="home-grid">
+          <div class="panel highlight">
+            <div class="section-title">Book of the week</div>
+            <div id="pickWeek"></div>
+          </div>
+          <div class="panel highlight">
+            <div class="section-title">Book of the month</div>
+            <div id="pickMonth"></div>
+          </div>
+          <div class="panel highlight">
+            <div class="section-title">Book of the year</div>
+            <div id="pickYear"></div>
+          </div>
+          <div class="panel highlight">
+            <div class="section-title">Most reread</div>
+            <div id="pickReread"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ LIBRARY TAB ══════════ -->
+      <section id="library" class="view">
+        <div class="toolbar">
+          <input id="search" placeholder="Search your library">
+          <select id="sortBy" aria-label="Sort library">
+            <option value="title">Title</option>
+            <option value="recent">Recently added</option>
+            <option value="rating">Rating</option>
+            <option value="reread">Rereadability</option>
+          </select>
+        </div>
+        <div id="filters" class="filters"></div>
+        <div id="libraryList" class="grid"></div>
+      </section>
+
+      <!-- ══════════ TAGS TAB ══════════ -->
+      <section id="tags" class="view">
+        <div class="toolbar">
+          <input id="tagSearch" placeholder="Search tags">
+          <select id="tagSort" aria-label="Sort tags">
+            <option value="count">Most books</option>
+            <option value="alpha">Alphabetical</option>
+          </select>
+        </div>
+        <div id="tagList" class="chips"></div>
+        <div id="tagBooks" class="grid" style="margin-top:12px"></div>
+      </section>
+
+      <!-- ══════════ ADD ENTRY TAB ══════════ -->
+      <section id="add" class="view">
+        <form id="entryForm" class="form">
+          <div class="split">
+            <input id="title" placeholder="Title" required>
+            <input id="author" placeholder="Author">
+          </div>
+          <div class="split">
+            <input id="type" placeholder="Type">
+            <input id="genre" placeholder="Genre">
+          </div>
+          <input id="couple" placeholder="Couple">
+          <div class="section-title">Status</div>
+          <div id="statusButtons" class="chips"></div>
+          <div class="section-title">Rating</div>
+          <div id="ratingButtons" class="chips"></div>
+          <div class="split">
+            <input id="current" placeholder="Current chapter">
+            <input id="total" placeholder="Total chapters">
+          </div>
+          <button type="button" id="favoriteBtn" class="ghost">Favorite: No</button>
+          <input id="tagInput" placeholder="Tags, separated by commas" autocomplete="off">
+          <div id="selectedTags" class="tag-row"></div>
+          <div class="section-title">Suggested tags</div>
+          <div id="suggestedTags" class="tag-row"></div>
+          <input id="cover" placeholder="Cover URL">
+          <input id="link" placeholder="Paste a link here">
+          <button type="button" id="detectMetadataBtn" class="ghost">🔍 Detect details from link</button>
+          <p class="meta">Best-effort: pulls title/cover/author from the page's own tags where the site allows it.</p>
+          <textarea id="notes" placeholder="Notes"></textarea>
+          <button class="primary" type="submit">Save entry</button>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Book detail / edit modal -->
+  <div id="bookModal" class="modal" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <div class="modal-head">
+        <strong id="modalLabel">Entry</strong>
+        <button id="closeModal" class="ghost">Close</button>
+      </div>
+      <div id="viewMode" class="detail"></div>
+      <form id="editMode" class="form hidden"></form>
+      <div class="actions">
+        <button id="editToggle" class="ghost">Edit</button>
+        <button id="saveEdit" class="primary hidden">Save changes</button>
+        <button id="deleteEntry" class="danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete confirmation -->
+  <div id="confirmModal" class="modal" role="dialog" aria-modal="true">
+    <div class="sheet" style="max-width:420px">
+      <h3>Delete entry?</h3>
+      <p class="meta">This permanently removes the row from your Library sheet.</p>
+      <div class="actions">
+        <button id="cancelDelete" class="ghost">Cancel</button>
+        <button id="confirmDelete" class="danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings -->
+  <div id="settingsModal" class="modal" role="dialog" aria-modal="true">
+    <div class="sheet" style="max-width:480px">
+      <div class="modal-head">
+        <strong>Settings</strong>
+        <button id="closeSettings" class="ghost">Close</button>
+      </div>
+      <div class="form">
+        <label class="section-title" for="settingsApiUrl">API URL</label>
+        <input id="settingsApiUrl" placeholder="https://script.google.com/macros/s/.../exec">
+        <label class="section-title" for="settingsApiToken">API Token</label>
+        <input id="settingsApiToken" placeholder="Leave blank if you didn't set one" type="password">
+        <div class="actions" style="grid-template-columns: 1fr;">
+          <button id="settingsSave" class="primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="loader" class="loader">
+    <div>
+      <div class="spinner"></div>
+      <p id="loaderText" class="meta">Loading...</p>
+    </div>
+  </div>
+
+  <!-- Scripts, loaded in dependency order -->
+  <script src="js/storage.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/metadata.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
