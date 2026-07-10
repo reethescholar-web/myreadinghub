@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Replace with your actual Apps Script deployment URL -->
-    <string name="api_url" translatable="false">https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec</string>
-</resources>
